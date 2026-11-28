@@ -128,7 +128,8 @@ dialog.builder::backdrop{background:rgba(0,0,0,.55)}
 .bhead h2{margin:0;font:800 1.15rem var(--font-d)}
 .bbody{padding:.8rem 1rem;overflow-y:auto;display:grid;gap:.8rem}
 .bbody h3{margin:0 0 .4rem;font:600 .68rem var(--font-m);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.rootgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem}
+.rootgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4rem}
+@media (max-width:420px){.rootgrid{gap:.25rem}.rootgrid .opt{font-size:.72rem;padding-inline:0}}
 .typegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.2rem,1fr));gap:.4rem}
 .opt{font:600 .9rem var(--font-b);padding:.4rem .3rem;min-height:2.5rem;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer;text-align:center}
 .opt small{display:block;font:500 .64rem var(--font-m);color:var(--muted);overflow-wrap:anywhere}
@@ -156,6 +157,18 @@ dialog.builder::backdrop{background:rgba(0,0,0,.55)}
 .sheet{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;display:grid;gap:.35rem}
 .sheet svg{width:100%;max-width:30rem;max-height:17rem;height:auto;color:var(--ink)}
 .sheet .cap{font-size:.74rem;color:var(--muted)}
+/* celular: los botones van en una sola fila dentro del cuadro de lectura; se quita lo que ocupa espacio arriba */
+@media (max-width:859.98px){
+  header .tag{display:none}
+  .readout{padding:.6rem .55rem}
+  .readout .ctl{display:flex;gap:3px}
+  .readout .ctl .row,.readout .ctl .seg{display:contents}
+  .readout .ctl .btn{flex:1 1 0;min-width:0;min-height:2.4rem;padding:0;font-size:1.05rem;border-radius:8px;border:1px solid var(--line)}
+  .readout .ctl .btn[aria-pressed="true"]{border-color:var(--accent)}
+  .readout .ctl .seg .btn{font-size:.6rem;line-height:1.1}
+  .readout .ctl .seg .btn[aria-pressed="true"]{display:none} /* un solo botón: muestra la notación a la que cambias */
+}
+
 /* en pantallas anchas la partitura vive dentro del cuadro de arriba, entre la lectura y los botones */
 @media (min-width:860px){
   .readout.hassheet{grid-template-columns:minmax(0,1fr) minmax(0,15rem) auto}
@@ -759,8 +772,9 @@ dlg.addEventListener('close',()=>{if(dlg.returnValue==='ok') applyBuilt(); dlg.r
 const wideMq=matchMedia('(min-width:860px)');
 function placeCtl(){
   const sh=$('sheet');
-  if(wideMq.matches){ $('top').appendChild($('ctl')); $('top').insertBefore(sh,$('ctl')); }
-  else{ $('stage').insertBefore($('ctl'),$('hint').nextSibling); $('stage').insertBefore(sh,$('ctl').nextSibling); }
+  $('top').appendChild($('ctl')); // los botones siempre dentro del cuadro de lectura
+  if(wideMq.matches){ $('top').insertBefore(sh,$('ctl')); $('stage').insertBefore($('hint'),$('stage').firstChild); }
+  else{ $('stage').insertBefore(sh,$('stage').firstChild); $('stage').appendChild($('hint')); } // en celular la ayuda baja
   sh.classList.toggle('inline',wideMq.matches);
   $('top').classList.toggle('hassheet',wideMq.matches&&!sh.hidden);
 }

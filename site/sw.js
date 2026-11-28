@@ -1,5 +1,5 @@
 // MÃ¡stil: guarda la app para que abra sin internet. Sirve lo guardado y actualiza en segundo plano.
-const CACHE = 'mastil-1a171fa7c1';
+const CACHE = 'mastil-ca32f902dc';
 const SHELL = [
   "./",
   "fonts/bricolage-grotesque-latin-600-normal.woff2",

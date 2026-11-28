@@ -56,14 +56,14 @@
       "sizes": "540x960",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Modo oscuro"
+      "label": "Partitura de lo que tocas"
     },
     {
       "src": "screenshots/s4.png",
       "sizes": "540x960",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Intervalo entre dos notas"
+      "label": "Capo en el mástil"
     }
   ]
 }

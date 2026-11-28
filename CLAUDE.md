@@ -26,6 +26,11 @@ Sin confirmar: si el repo `Fernando-Contreras/Fretboard` ya contiene este paquet
 - `sw.js` guarda la app con un nombre de caché (`mastil-<hash>`). Si cambias CUALQUIER archivo de `site/`, cambia ese nombre; si no, los usuarios siguen viendo la versión vieja.
 - Las pruebas que se corrieron (nombres para todas las combinaciones de 3 a 6 notas, inversiones que conservan el número de notas, modo offline) eran scripts sueltos y no están en el repo. Conviene agregarlos como `tests/`.
 
+## Publicación (28 nov 2026)
+- URL: https://acordia.dogstarapps.com/ (GitHub Pages desde `site/` con `.github/workflows/pages.yml`, Enforce HTTPS activo).
+- DNS en GoDaddy: CNAME `acordia` → `fernando-contreras.github.io`. Si cambia el usuario de GitHub, hay que actualizar ese valor.
+- Pasos 1, 2 y 3 de abajo ya están hechos.
+
 ## Pendiente, en orden
 1. Confirmar qué hay en el repo. Si falta el paquete, descomprimir `mastil-pwa.zip` y hacer commit y push.
 2. Comprar dominio y publicar `site/` con https (Netlify o Cloudflare Pages). El dominio queda amarrado a la app de Android, así que va antes de generar el paquete.

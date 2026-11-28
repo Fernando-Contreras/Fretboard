@@ -1,4 +1,4 @@
-// Pruebas de Mástil. Uso: node tests/run.mjs
+// Pruebas de Acordia. Uso: node tests/run.mjs
 // Carga la lógica de site/index.html (todo lo anterior a "build();") en un sandbox sin DOM real.
 import fs from 'node:fs';
 import vm from 'node:vm';

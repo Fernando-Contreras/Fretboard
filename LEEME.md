@@ -1,4 +1,4 @@
-# Mástil: paquete para Google Play
+# Acordia: paquete para Google Play
 
 Carpetas
 - `site/` es la página web de la app (PWA). Esta carpeta es la que se sube a internet.

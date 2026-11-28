@@ -1,9 +1,9 @@
-# Mástil: notas para Claude Code
+# Acordia (antes Mástil): notas para Claude Code
 
 Escríbele al usuario en español, directo, con pocos pasos y marcando riesgos. Si algo no se puede confirmar, dilo.
 
 ## Qué es
-Mástil es un mástil de guitarra interactivo (6 cuerdas, 15 trastes, afinación estándar). Tocas celdas y la app muestra:
+Acordia es un mástil de guitarra interactivo (6 cuerdas, 15 trastes, afinación estándar). Tocas celdas y la app muestra:
 - 1 nota: nombre, octava y Hz.
 - 2 notas: el intervalo.
 - 3 o más notas: el acorde, con el papel de cada nota, y sus inversiones con diagramas.

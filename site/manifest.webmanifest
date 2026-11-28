@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Mástil",
-  "short_name": "Mástil",
+  "name": "Acordia",
+  "short_name": "Acordia",
   "description": "Toca notas en el mástil de la guitarra y ve la nota, el intervalo o el acorde, con sonido e inversiones.",
   "lang": "es",
   "dir": "ltr",

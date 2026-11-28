@@ -1,13 +1,13 @@
 FICHA DE GOOGLE PLAY (español)
 
 Nombre de la app (27/30):
-Mástil: acordes en guitarra
+Acordia: acordes en guitarra
 
 Descripción breve (75/80):
 Toca notas en el mástil y ve la nota, el intervalo o el acorde. Con sonido.
 
 Descripción completa (1002/4000):
-Mástil es un mástil de guitarra interactivo para entender y encontrar acordes.
+Acordia es un mástil de guitarra interactivo para entender y encontrar acordes.
 
 Toca cualquier cuerda en cualquier traste y la app te lo explica al momento:
 • Una nota: te dice su nombre (letras o Do Re Mi), su octava y su frecuencia.

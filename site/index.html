@@ -169,6 +169,42 @@ dialog.builder::backdrop{background:rgba(0,0,0,.55)}
   .readout .ctl .seg .btn[aria-pressed="true"]{display:none} /* un solo botón: muestra la notación a la que cambias */
 }
 
+.ico{width:1.35rem;height:1.35rem;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.dragghost .ico{width:2.2rem;height:2.2rem;color:var(--accent)}
+
+/* celular: todo compacto para que el mástil completo quepa sin scroll */
+@media (max-width:859.98px){
+  body{padding:6px 10px calc(24px + env(safe-area-inset-bottom,0px))}
+  .app{gap:.45rem}
+  h1{font-size:1.3rem}
+  header{align-items:center;flex-wrap:nowrap}
+  header .btn.icon{min-height:1.9rem;min-width:1.9rem;font-size:.85rem}
+  .readout{gap:.35rem;padding:.4rem .5rem}
+  .rd{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.55rem;row-gap:.15rem}
+  .rd .eyebrow{width:100%;font-size:.58rem;line-height:1.2}
+  .rd .big,.rd .big.sm{font-size:1.65rem;line-height:1.05}
+  .rd .sub{font-size:.76rem;line-height:1.25;flex:1 1 8rem;min-width:0}
+  .rd .chips{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .rd .chip{flex:none;font-size:.7rem}
+  .rd .alt{display:none}
+  .stage{gap:.35rem}
+  .scroller{padding-bottom:0}
+  .board.v{--fh:clamp(1.65rem,calc((100svh - 17.5rem) / 15),2.6rem);grid-template-rows:1.15rem 2.1rem repeat(15,var(--fh))}
+  .board.v .dot{width:min(1.95rem,calc(var(--fh) - 2px));height:min(1.95rem,calc(var(--fh) - 2px))}
+  .board.v .inlay.double{padding-block:0}
+  .hintline{font-size:.72rem}
+  .sheet{padding:.2rem .5rem;gap:0}
+  .sheet .eyebrow,.sheet .cap{display:none}
+  .sheet svg{max-height:8rem;margin-inline:auto}
+  .inv{padding:.6rem;gap:.5rem}
+  .inv h2{font-size:1rem}
+  .inv>.sub{display:none}
+  .tabs{flex-wrap:nowrap;overflow-x:auto}
+  .tab{flex:none}
+  .vgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+  .vmeta{font-size:.6rem}
+}
+
 /* en pantallas anchas la partitura vive dentro del cuadro de arriba, entre la lectura y los botones */
 @media (min-width:860px){
   .readout.hassheet{grid-template-columns:minmax(0,1fr) minmax(0,15rem) auto}
@@ -196,18 +232,18 @@ dialog.builder::backdrop{background:rgba(0,0,0,.55)}
     <div class="rd" id="readout" aria-live="polite"></div>
     <div class="ctl" id="ctl">
       <div class="row">
-        <button class="btn primary ib" id="strum" data-u="strum">▶</button>
-        <button class="btn ib" id="clear" data-u="clear">🧹</button>
-        <button class="btn ib" id="rotate" data-u="rotate">🔄</button>
-        <button class="btn ib" id="build" data-u="sheet" aria-pressed="false">🎼</button>
-        <button class="btn ib" id="capo" aria-pressed="false">🗜️</button>
+        <button class="btn primary ib" id="strum" data-u="strum"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></button>
+        <button class="btn ib" id="clear" data-u="clear"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-8 8"/><path d="M9.5 9.5l5 5-3.5 6.5-8-8z"/><path d="M6.5 15.5l2.5-2"/><path d="M9.5 18l2-2.5"/></svg></button>
+        <button class="btn ib" id="rotate" data-u="rotate"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4.5L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14 4.5l2-2.500"/><path d="M20 20v-5h-5"/></svg></button>
+        <button class="btn ib" id="build" data-u="sheet" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg></button>
+        <button class="btn ib" id="capo" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="9" width="19" height="5" rx="2.5" fill="currentColor"/><path d="M7 3v6M12 3v6M17 3v6M7 14v7M12 14v7M17 14v7"/></svg></button>
       </div>
       <div class="row">
         <span class="seg" role="group" aria-label="Notación" data-a="notation">
           <button class="btn" id="n-let" aria-pressed="true">C D E</button><button class="btn" id="n-sol" aria-pressed="false">Do Re Mi</button>
         </span>
-        <button class="btn ib" id="showall" aria-pressed="false" data-u="showall">👁</button>
-        <button class="btn ib" id="autostrum" aria-pressed="false" data-u="autostrum">🔊</button>
+        <button class="btn ib" id="showall" aria-pressed="false" data-u="showall"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></button>
+        <button class="btn ib" id="autostrum" aria-pressed="false" data-u="autostrum"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 6a9 9 0 0 1 0 12"/></svg></button>
       </div>
     </div>
   </section>
@@ -863,7 +899,7 @@ $('clear').onclick=()=>{sel=[null,null,null,null,null,null];pinned=null;capo=0;c
   btn.addEventListener('pointermove',e=>{
     if(!drag) return;
     if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8){
-      drag.moved=true; hideTip(); ghost=document.createElement('div'); ghost.className='dragghost'; ghost.textContent=btn.textContent; document.body.appendChild(ghost);
+      drag.moved=true; hideTip(); ghost=document.createElement('div'); ghost.className='dragghost'; ghost.innerHTML=btn.innerHTML; document.body.appendChild(ghost);
     }
     if(drag.moved){
       ghost.style.left=e.clientX+'px'; ghost.style.top=e.clientY+'px';

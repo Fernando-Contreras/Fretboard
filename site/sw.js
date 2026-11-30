@@ -1,4 +1,4 @@
-// MÃ¡stil: guarda la app para que abra sin internet. Sirve lo guardado y actualiza en segundo plano.
+// Acordia: guarda la app para que abra sin internet. Sirve lo guardado y actualiza en segundo plano.
 const CACHE = 'mastil-dbd74b5c0d';
 const SHELL = [
   "./",

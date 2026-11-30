@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<script>(function(){var t=null;try{t=localStorage.getItem('mastil-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.dataset.theme=t})();</script>
+<script>(function(){var t=null;try{t=localStorage.getItem('mastil-theme')}catch(e){}if(t!=='light'&&t!=='dark')t='dark';document.documentElement.dataset.theme=t})();</script>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <style>
 /* Layout: lectura fija arriba (nota / intervalo / acorde), mástil en medio, inversiones debajo. Madera oscura sobre fondo neutro verdoso. */
@@ -189,6 +189,7 @@ dialog.builder::backdrop{background:rgba(0,0,0,.55)}
   .rd .alt{display:none}
   .stage{gap:.35rem}
   .scroller{padding-bottom:0}
+  .board.h{min-width:42rem;grid-template-columns:1.3rem 2.4rem repeat(15,minmax(2.4rem,1fr));grid-template-rows:repeat(6,2.5rem) 1.3rem}
   .board.v{--fh:clamp(1.65rem,calc((100svh - 17.5rem) / 15),2.6rem);grid-template-rows:1.15rem 2.1rem repeat(15,var(--fh))}
   .board.v .dot{width:min(1.95rem,calc(var(--fh) - 2px));height:min(1.95rem,calc(var(--fh) - 2px))}
   .board.v .inlay.double{padding-block:0}
@@ -319,7 +320,8 @@ const intName=d=>{
 };
 
 let sel=[null,null,null,null,null,null];
-let notation='let', showAll=false, autoStrum=false, orient=innerWidth<720?'v':'h';
+let notation='let', showAll=false, autoStrum=false, orient='h';
+try{if(localStorage.getItem('mastil-orient')==='v') orient='v'}catch(e){}
 let capo=0, capoArmed=false, curChord=null, sheetOpen=false, invOpen=true, invIdx=0, invMore=false, lastKey='', voiceList=[], pinned=null;
 
 const $=id=>document.getElementById(id);
@@ -916,7 +918,7 @@ $('clear').onclick=()=>{sel=[null,null,null,null,null,null];pinned=null;capo=0;c
   btn.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault(); if(capo) setCapo(0); else {capoArmed=!capoArmed; syncCapoBtn()}} });
   btn.addEventListener('click',e=>e.preventDefault());
 }
-$('rotate').onclick=()=>{orient=orient==='v'?'h':'v';layout()};
+$('rotate').onclick=()=>{orient=orient==='v'?'h':'v';layout();try{localStorage.setItem('mastil-orient',orient)}catch(e){}};
 $('n-let').onclick=()=>{notation='let';$('n-let').setAttribute('aria-pressed',true);$('n-sol').setAttribute('aria-pressed',false);update()};
 $('n-sol').onclick=()=>{notation='sol';$('n-sol').setAttribute('aria-pressed',true);$('n-let').setAttribute('aria-pressed',false);update()};
 $('showall').onclick=e=>{showAll=!showAll;e.currentTarget.setAttribute('aria-pressed',showAll);update()};

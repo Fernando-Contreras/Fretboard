@@ -1,14 +1,8 @@
-[
-  {
-    "relation": [
-      "delegate_permission/common.handle_all_urls"
-    ],
-    "target": {
-      "namespace": "android_app",
-      "package_name": "REEMPLAZA.CON.TU.PACKAGE.NAME",
-      "sha256_cert_fingerprints": [
-        "REEMPLAZA:CON:LA:HUELLA:SHA-256:DE:TU:LLAVE:DE:FIRMA"
-      ]
-    }
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.dogstarapps.acordia",
+    "sha256_cert_fingerprints": ["44:5A:4F:84:84:9F:DF:EB:EA:F2:20:6E:22:3F:0A:B5:1C:CA:43:E6:30:B8:4D:35:1A:77:3D:3F:C8:13:79:7D"]
   }
-]
+}]

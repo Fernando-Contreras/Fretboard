@@ -3,6 +3,6 @@
   "target": {
     "namespace": "android_app",
     "package_name": "com.dogstarapps.acordia",
-    "sha256_cert_fingerprints": ["44:5A:4F:84:84:9F:DF:EB:EA:F2:20:6E:22:3F:0A:B5:1C:CA:43:E6:30:B8:4D:35:1A:77:3D:3F:C8:13:79:7D"]
+    "sha256_cert_fingerprints": ["26:E3:79:4B:25:4B:E2:F5:E4:8A:41:66:78:4A:87:F0:4F:D4:96:01:09:31:DC:26:27:DA:D6:10:F2:51:F1:9B"]
   }
 }]

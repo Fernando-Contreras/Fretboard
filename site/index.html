@@ -140,6 +140,7 @@ dialog.builder::backdrop{background:rgba(0,0,0,.55)}
 
 /* botones de ícono, nombre del acorde como botón y tooltips */
 .btn.ib{min-width:2.9rem;padding:.4rem .6rem;font-size:1.15rem;line-height:1}
+#vol{touch-action:manipulation}
 [data-tip]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .bigbtn{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;overflow-wrap:anywhere;border-bottom:2px dashed var(--line)}
 .bigbtn::after{content:" ▾";font-size:.45em;color:var(--muted);vertical-align:middle}
@@ -170,6 +171,12 @@ dialog.builder::backdrop{background:rgba(0,0,0,.55)}
 }
 
 .ico{width:1.35rem;height:1.35rem;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.volpop{position:fixed;z-index:55;width:15rem;max-width:calc(100vw - 12px);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.6rem;display:grid;grid-template-columns:minmax(0,1fr);gap:.55rem;box-shadow:0 12px 30px -8px rgba(0,0,0,.6)}
+.volrow{display:flex;align-items:center;gap:.5rem}
+.volrow input{flex:1;width:0;min-width:0;margin:0;height:2.2rem;accent-color:var(--accent)}
+.volrow output{font:600 .75rem var(--font-m);min-width:2.6rem;text-align:right}
+.volauto{display:flex;align-items:center;gap:.45rem;font-size:.82rem;cursor:pointer}
+.volauto input{width:1.05rem;height:1.05rem;accent-color:var(--accent)}
 .dragghost .ico{width:2.2rem;height:2.2rem;color:var(--accent)}
 
 /* celular: todo compacto para que el mástil completo quepa sin scroll */
@@ -244,7 +251,7 @@ dialog.builder::backdrop{background:rgba(0,0,0,.55)}
           <button class="btn" id="n-let" aria-pressed="true">C D E</button><button class="btn" id="n-sol" aria-pressed="false">Do Re Mi</button>
         </span>
         <button class="btn ib" id="showall" aria-pressed="false" data-u="showall"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></button>
-        <button class="btn ib" id="autostrum" aria-pressed="false" data-u="autostrum"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 6a9 9 0 0 1 0 12"/></svg></button>
+        <button class="btn ib" id="vol" data-u="volume" aria-haspopup="true" aria-expanded="false"></button>
       </div>
     </div>
   </section>
@@ -256,6 +263,11 @@ dialog.builder::backdrop{background:rgba(0,0,0,.55)}
   </section>
 
   <section class="inv" id="inv" hidden></section>
+</div>
+
+<div class="volpop" id="volpop" hidden>
+  <div class="volrow"><button class="btn ib" id="mute" aria-pressed="false" data-a="mute"></button><input type="range" id="volrange" min="0" max="100" step="5" data-a="volume"><output id="volnum"></output></div>
+  <label class="volauto"><input type="checkbox" id="autostrum"> <span data-k="autostrum">Sonar acorde al agregar</span></label>
 </div>
 
 <dialog class="builder" id="builder" aria-labelledby="btitle">
@@ -305,6 +317,7 @@ const tr=(es,en)=>lang==='en'?en:es;
 const D={
   tag:['6 CUERDAS · AFINACIÓN E A D G B E · 15 TRASTES','6 STRINGS · E A D G B E TUNING · 15 FRETS'],
   strum:['Tocar','Strum'],clear:['Limpiar','Clear'],rotate:['Girar mástil','Rotate neck'],sheet:['Ver en partitura','View as sheet music'],
+  volume:['Volumen · dos toques para silenciar','Volume · double tap to mute'],mute:['Silenciar','Mute'],
   showall:['Ver todas las notas','Show all notes'],autostrum:['Sonar acorde al agregar','Strum when adding notes'],
   hint:['Una nota por cuerda: tocar otro traste de la misma cuerda la reemplaza, tocarla de nuevo la quita.','One note per string: tapping another fret on the same string replaces it, tapping it again removes it.'],
   build0:['Seleccionar acorde','Select chord'],hroot:['Nota raíz','Root note'],htype:['Tipo de acorde','Chord type'],bok:['Listo','Done'],
@@ -422,9 +435,12 @@ const oct=m=>Math.floor(m/12)-1;
 const hz=m=>440*Math.pow(2,(m-69)/12);
 
 /* ---------- audio ---------- */
-let ac=null; const cache=new Map();
+let ac=null, master=null; const cache=new Map();
+let volume=60, muted=false;
+try{const v=parseInt(localStorage.getItem('mastil-vol'),10); if(v>=0&&v<=100) volume=v; muted=localStorage.getItem('mastil-mute')==='1'}catch(e){}
+const gainFor=()=>muted?0:Math.pow(volume/100,2); // curva suave: se parece a como percibimos el volumen
 function ctx(){
-  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)()}
+  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)(); master=ac.createGain(); master.gain.value=gainFor(); master.connect(ac.destination)}
   if(ac.state==='suspended') ac.resume();
   return ac;
 }
@@ -448,7 +464,7 @@ function pluck(m,delay){
   try{
     const a=ctx(), src=a.createBufferSource(), g=a.createGain();
     src.buffer=bufFor(m); g.gain.value=.85;
-    src.connect(g); g.connect(a.destination); src.start(a.currentTime+(delay||0));
+    src.connect(g); g.connect(master); src.start(a.currentTime+(delay||0));
   }catch(e){}
 }
 function strum(){getNotes().forEach((n,i)=>pluck(n.midi,i*.045))}
@@ -922,7 +938,39 @@ $('rotate').onclick=()=>{orient=orient==='v'?'h':'v';layout();try{localStorage.s
 $('n-let').onclick=()=>{notation='let';$('n-let').setAttribute('aria-pressed',true);$('n-sol').setAttribute('aria-pressed',false);update()};
 $('n-sol').onclick=()=>{notation='sol';$('n-sol').setAttribute('aria-pressed',true);$('n-let').setAttribute('aria-pressed',false);update()};
 $('showall').onclick=e=>{showAll=!showAll;e.currentTarget.setAttribute('aria-pressed',showAll);update()};
-$('autostrum').onclick=e=>{autoStrum=!autoStrum;e.currentTarget.setAttribute('aria-pressed',autoStrum)};
+$('autostrum').onchange=e=>{autoStrum=e.target.checked};
+
+/* ---------- volumen: un toque abre el control, dos toques silencian ---------- */
+const SPK=waves=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>'+waves+'</svg>';
+function renderVol(){
+  const off=muted||volume===0;
+  const icon=SPK(off?'<path d="M16.5 9l5 6M21.5 9l-5 6"/>':volume<50?'<path d="M16.5 8.5a5 5 0 0 1 0 7"/>':'<path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 6a9 9 0 0 1 0 12"/>');
+  $('vol').innerHTML=icon; $('mute').innerHTML=icon; $('mute').setAttribute('aria-pressed',muted);
+  $('volrange').value=volume; $('volnum').textContent=off?'0%':volume+'%';
+  if(master) master.gain.value=gainFor();
+  try{localStorage.setItem('mastil-vol',volume); localStorage.setItem('mastil-mute',muted?'1':'0')}catch(e){}
+}
+function showVol(open){
+  const pop=$('volpop'); pop.hidden=!open; $('vol').setAttribute('aria-expanded',open);
+  if(!open) return;
+  const r=$('vol').getBoundingClientRect(), w=pop.offsetWidth, h=pop.offsetHeight;
+  pop.style.left=Math.max(6,Math.min(innerWidth-w-6,r.right-w))+'px';
+  pop.style.top=(r.bottom+6+h>innerHeight?r.top-h-6:r.bottom+6)+'px';
+}
+const toggleMute=()=>{ muted=!muted; if(!muted&&volume===0) volume=60; renderVol() };
+let lastVolTap=0, wasOpen=false;
+$('vol').onclick=()=>{
+  const now=Date.now(); hideTip();
+  if(now-lastVolTap<350){ lastVolTap=0; toggleMute(); showVol(false); return }
+  lastVolTap=now; wasOpen=!$('volpop').hidden; showVol(!wasOpen);
+};
+$('mute').onclick=toggleMute;
+$('volrange').oninput=e=>{ volume=+e.target.value; muted=false; renderVol() };
+$('volrange').onchange=()=>{ if(volume>0) pluck(55) }; // muestra de cómo suena
+document.addEventListener('pointerdown',e=>{ if(!$('volpop').hidden&&e.target.closest&&!e.target.closest('#volpop,#vol')) showVol(false) });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') showVol(false) });
+addEventListener('scroll',()=>{ if(!$('volpop').hidden) showVol(false) },{passive:true});
+renderVol();
 
 build();
 sel=[null,3,2,0,1,0]; // ejemplo: Do mayor abierto

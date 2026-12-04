@@ -1,5 +1,5 @@
 // Acordia: guarda la app para que abra sin internet. Sirve lo guardado y actualiza en segundo plano.
-const CACHE = 'mastil-4fc9a8231e';
+const CACHE = 'mastil-53a78312cb';
 const SHELL = [
   "./",
   "fonts/bricolage-grotesque-latin-600-normal.woff2",

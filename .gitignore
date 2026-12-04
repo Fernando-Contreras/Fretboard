@@ -1,0 +1,8 @@
+# Paquete de Android y llave de firma: NUNCA al repo (es publico)
+*Google Play package*/
+*.keystore
+*.jks
+signing-key-info.txt
+*.aab
+*.apk
+*.zip
